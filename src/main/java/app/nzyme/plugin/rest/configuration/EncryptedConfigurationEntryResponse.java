@@ -23,9 +23,6 @@ public abstract class EncryptedConfigurationEntryResponse {
     @Nullable
     public abstract ConfigurationEntryValueType valueType();
 
-    @JsonProperty("requires_restart")
-    public abstract Boolean requiresRestart();
-
     @JsonProperty("constraints")
     public abstract List<ConfigurationEntryConstraint> constraints();
 
@@ -33,13 +30,12 @@ public abstract class EncryptedConfigurationEntryResponse {
     @Nullable
     public abstract String helpTag();
 
-    public static EncryptedConfigurationEntryResponse create(String key, String keyHumanReadable, Boolean valueIsSet, ConfigurationEntryValueType valueType, Boolean requiresRestart, List<ConfigurationEntryConstraint> constraints, String helpTag) {
+    public static EncryptedConfigurationEntryResponse create(String key, String keyHumanReadable, Boolean valueIsSet, ConfigurationEntryValueType valueType, List<ConfigurationEntryConstraint> constraints, String helpTag) {
         return builder()
                 .key(key)
                 .keyHumanReadable(keyHumanReadable)
                 .valueIsSet(valueIsSet)
                 .valueType(valueType)
-                .requiresRestart(requiresRestart)
                 .constraints(constraints)
                 .helpTag(helpTag)
                 .build();
@@ -58,8 +54,6 @@ public abstract class EncryptedConfigurationEntryResponse {
         public abstract Builder valueIsSet(Boolean valueIsSet);
 
         public abstract Builder valueType(ConfigurationEntryValueType valueType);
-
-        public abstract Builder requiresRestart(Boolean requiresRestart);
 
         public abstract Builder constraints(List<ConfigurationEntryConstraint> constraints);
 

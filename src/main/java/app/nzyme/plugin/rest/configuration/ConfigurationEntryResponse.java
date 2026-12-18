@@ -27,9 +27,6 @@ public abstract class ConfigurationEntryResponse {
     @Nullable
     public abstract Object defaultValue();
 
-    @JsonProperty("requires_restart")
-    public abstract Boolean requiresRestart();
-
     @JsonProperty("constraints")
     public abstract List<ConfigurationEntryConstraint> constraints();
 
@@ -37,14 +34,13 @@ public abstract class ConfigurationEntryResponse {
     @Nullable
     public abstract String helpTag();
 
-    public static ConfigurationEntryResponse create(String key, String keyHumanReadable, Object value, ConfigurationEntryValueType valueType, Object defaultValue, Boolean requiresRestart, List<ConfigurationEntryConstraint> constraints, String helpTag) {
+    public static ConfigurationEntryResponse create(String key, String keyHumanReadable, Object value, ConfigurationEntryValueType valueType, Object defaultValue, List<ConfigurationEntryConstraint> constraints, String helpTag) {
         return builder()
                 .key(key)
                 .keyHumanReadable(keyHumanReadable)
                 .value(value)
                 .valueType(valueType)
                 .defaultValue(defaultValue)
-                .requiresRestart(requiresRestart)
                 .constraints(constraints)
                 .helpTag(helpTag)
                 .build();
@@ -65,8 +61,6 @@ public abstract class ConfigurationEntryResponse {
         public abstract Builder valueType(ConfigurationEntryValueType valueType);
 
         public abstract Builder defaultValue(Object defaultValue);
-
-        public abstract Builder requiresRestart(Boolean requiresRestart);
 
         public abstract Builder constraints(List<ConfigurationEntryConstraint> constraints);
 

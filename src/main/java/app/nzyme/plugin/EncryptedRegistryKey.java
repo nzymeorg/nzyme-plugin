@@ -11,13 +11,11 @@ public abstract class EncryptedRegistryKey {
 
     public abstract String key();
     public abstract Optional<List<ConfigurationEntryConstraint>> constraints();
-    public abstract boolean requiresRestart();
 
-    public static EncryptedRegistryKey create(String key, Optional<List<ConfigurationEntryConstraint>> constraints, boolean requiresRestart) {
+    public static EncryptedRegistryKey create(String key, Optional<List<ConfigurationEntryConstraint>> constraints) {
         return builder()
                 .key(key)
                 .constraints(constraints)
-                .requiresRestart(requiresRestart)
                 .build();
     }
 
@@ -30,8 +28,6 @@ public abstract class EncryptedRegistryKey {
         public abstract Builder key(String key);
 
         public abstract Builder constraints(Optional<List<ConfigurationEntryConstraint>> constraints);
-
-        public abstract Builder requiresRestart(boolean requiresRestart);
 
         public abstract EncryptedRegistryKey build();
     }
